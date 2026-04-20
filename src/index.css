@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: #080808;
+    color: #f0f0f0;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #111; }
+  ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+  ::selection { background: rgba(212,175,55,0.3); color: #fff; }
+}
+
+@layer components {
+  .font-display { font-family: 'Montserrat', system-ui, sans-serif; }
+
+  /* Gold shimmer text */
+  .text-gold-shimmer {
+    background: linear-gradient(90deg, #D4AF37 0%, #F5D060 40%, #D4AF37 80%, #F5D060 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 2.5s linear infinite;
+  }
+
+  /* Glowing gold border */
+  .border-gold-glow {
+    border-color: rgba(212,175,55,0.5);
+    box-shadow: 0 0 12px rgba(212,175,55,0.2);
+  }
+
+  .border-gold-glow:hover {
+    border-color: rgba(212,175,55,0.8);
+    box-shadow: 0 0 24px rgba(212,175,55,0.4);
+  }
+
+  /* Card surface */
+  .card-surface {
+    background: linear-gradient(145deg, #1a1a1a 0%, #111111 100%);
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+  }
+
+  /* Gradient button */
+  .btn-gold {
+    background: linear-gradient(135deg, #D4AF37 0%, #F5D060 50%, #D4AF37 100%);
+    background-size: 200% auto;
+    color: #080808;
+    font-weight: 700;
+    transition: background-position 0.4s, transform 0.1s, box-shadow 0.2s;
+  }
+
+  .btn-gold:hover {
+    background-position: right center;
+    box-shadow: 0 0 24px rgba(212,175,55,0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-gold:active { transform: translateY(0); }
+
+  /* Neon tag */
+  .tag-live {
+    background: rgba(239,68,68,0.15);
+    border: 1px solid rgba(239,68,68,0.4);
+    color: #f87171;
+    animation: pulseGold 2s ease-in-out infinite;
+  }
+
+  /* Progress bar */
+  .progress-track {
+    background: #1a1a1a;
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    background: linear-gradient(90deg, #D4AF37 0%, #F5D060 100%);
+    border-radius: 9999px;
+    transition: width 0.6s ease;
+  }
+
+  /* Overlay backdrop */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  /* Reveal card face */
+  .reveal-card {
+    background: linear-gradient(145deg, #1e1e1e, #0f0f0f);
+    border: 2px solid #2a2a2a;
+    border-radius: 16px;
+    aspect-ratio: 2.5 / 3.5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .reveal-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(212,175,55,0.3);
+  }
+
+  /* Chase card badge */
+  .chase-badge {
+    background: linear-gradient(135deg, #D4AF37, #F5D060);
+    color: #080808;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    text-transform: uppercase;
+  }
+
+  /* Ticker tape */
+  .ticker-wrap {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+  }
+
+  /* Stripe Element container */
+  .stripe-element-wrap {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .stripe-element-wrap:focus-within {
+    border-color: rgba(212,175,55,0.6);
+    box-shadow: 0 0 0 3px rgba(212,175,55,0.1);
+  }
+}
+
+@layer utilities {
+  .animate-in { animation: slideUp 0.4s ease-out both; }
+
+  .text-shadow-gold {
+    text-shadow: 0 0 20px rgba(212,175,55,0.6), 0 0 40px rgba(212,175,55,0.3);
+  }
+}
